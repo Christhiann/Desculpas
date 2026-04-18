@@ -1,0 +1,199 @@
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      min-height: 100vh;
+      background: #f5f2ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+ 
+    .box {
+      text-align: center;
+      max-width: 420px;
+      width: 88vw;
+      padding: 0 16px;
+      animation: up 0.5s ease both;
+    }
+ 
+    @keyframes up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .emoji {
+      font-size: 52px;
+      display: block;
+      margin-bottom: 24px;
+      animation: wobble 2.5s ease-in-out infinite;
+    }
+ 
+    @keyframes wobble {
+      0%,100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(4deg); }
+    }
+ 
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem;
+      color: #1a1a1a;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+ 
+    h1 em { font-style: italic; color: #888; }
+ 
+    p.desc {
+      color: #777;
+      font-size: 0.93rem;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+ 
+    .question {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 28px;
+      min-height: 2.4rem;
+      transition: opacity 0.2s;
+    }
+ 
+    .btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+ 
+    .btn-sim {
+      background: #1a1a1a;
+      color: #f5f2ee;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      letter-spacing: 0.02em;
+    }
+ 
+    .btn-sim:hover { background: #333; transform: scale(1.03); }
+    .btn-sim:active { transform: scale(0.97); }
+ 
+    .btn-nao {
+      background: transparent;
+      color: #aaa;
+      border: 1px solid #ddd;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+ 
+    .btn-nao:hover { border-color: #ccc; }
+    .btn-nao:active { transform: scale(0.97); }
+ 
+    /* tela de sucesso */
+    #success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+ 
+    #success .big {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+ 
+    @keyframes pop {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+ 
+    #success h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem;
+      color: #1a1a1a;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+ 
+    #success p {
+      color: #888;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+ 
+    .btn-whats {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: background 0.15s, transform 0.1s;
+      animation: up 0.5s 0.3s ease both;
+      opacity: 0;
+    }
+ 
+    .btn-whats:hover { background: #1fba58; transform: scale(1.04); }
+    .btn-whats:active { transform: scale(0.97); }
+ 
+    .btn-whats svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+ 
+    .counter-label {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      font-size: 0.75rem;
+      color: #ccc;
+      font-family: 'DM Sans', sans-serif;
+      pointer-events: none;
+    }
+ 
+    .confetti-piece {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confetti-fall linear forwards;
+    }
+ 
+    @keyframes confetti-fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+ 
+    .shake { animation: shake 0.35s ease; }
+ 
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-6px); }
+      40%      { transform: translateX(6px); }
+      60%      { transform: translateX(-4px); }
+      80%      { transform: translateX(4px); }
+    }
